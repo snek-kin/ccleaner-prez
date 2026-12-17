@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCleaner — очистка и оптимизация компьютера</title>
+  <meta name="description" content="Презентация о CCleaner: как работает, что чистит, реестр, тарифы, плюсы и минусы.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="progress"></div>
+
+  <main id="stage">
+    <div id="deck">
+
+      <!-- ============================================================
+           1. ТИТУЛ
+           ============================================================ -->
+      <section class="slide s1" data-title="Титул">
+        <div class="scan-disc" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="scan-sweep"></div>
+        </div>
+
+        <div class="center">
+          <div class="eyebrow" data-in style="--d:0">Системная утилита</div>
+          <h1 class="title" data-in style="--d:1"><span class="grad">CCleaner</span></h1>
+          <p class="subtitle" data-in style="--d:2">Очистка и оптимизация компьютера</p>
+          <p class="tagline" data-in style="--d:3">Что удаляется · что остаётся · чего стоит ждать</p>
+        </div>
+
+        <div class="presenter" data-in style="--d:4">
+          <span class="presenter-field" contenteditable="true" spellcheck="false">Выполнила: Токтожумаева Аймана ПИ-2-26</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           2. ПОЧЕМУ НАКАПЛИВАЕТСЯ МУСОР
+           ============================================================ -->
+      <section class="slide s2" data-title="Почему накапливается мусор">
+        <div class="left">
+          <div class="eyebrow" data-in style="--d:0">Проблема</div>
+          <h2 class="h2" data-in style="--d:1">Почему компьютер<br>обрастает мусором</h2>
+          <p class="lead" data-in style="--d:2">Программы создают служебные файлы, которые нужны лишь на время работы или остаются после них.</p>
+        </div>
+
+        <div class="pile" aria-hidden="true">
+          <div class="file" style="--x:0px;--y:0px;--r:-4deg;--i:0;left:40px;top:40px"><div class="ico"></div><b>Кэш браузера</b><span>сохранённые страницы</span></div>
+          <div class="file file--lime" style="--x:0px;--y:0px;--r:3deg;--i:1;left:380px;top:20px"><div class="ico"></div><b>Временные файлы</b><span>создаются при установке и работе</span></div>
+          <div class="file file--warm" style="--x:0px;--y:0px;--r:-2deg;--i:2;left:200px;top:260px"><div class="ico"></div><b>Журналы работы</b><span>записи о событиях</span></div>
+          <div class="file" style="--x:0px;--y:0px;--r:5deg;--i:3;left:560px;top:250px"><div class="ico"></div><b>Остатки программ</b><span>после удаления приложения</span></div>
+          <div class="file file--lime" style="--x:0px;--y:0px;--r:-6deg;--i:4;left:90px;top:500px"><div class="ico"></div><b>Загрузки и корзина</b><span>забытые файлы</span></div>
+          <div class="file file--warm" style="--x:0px;--y:0px;--r:2deg;--i:5;left:440px;top:520px"><div class="ico"></div><b>Данные браузера</b><span>история и cookie</span></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           3. ЗНАКОМСТВО С CCLEANER
+           ============================================================ -->
+      <section class="slide s3" data-title="Знакомство с CCleaner">
+        <div class="head">
+          <div class="eyebrow" data-in style="--d:0">Продукт и разработчик</div>
+          <h2 class="h2" data-in style="--d:1">CCleaner: что это такое</h2>
+        </div>
+
+        <div class="cards">
+          <div class="glass glass--glow" data-in style="--d:2">
+            <h3>Назначение</h3>
+            <p>Удаляет ненужные файлы и данные: кэш, временные файлы, историю браузера. Есть и инструмент для записей реестра Windows.</p>
+          </div>
+          <div class="glass" data-in style="--d:3">
+            <h3>Разработчик</h3>
+            <p>Компания Piriform — британская, основана в 2004 году. Программа изначально называлась «Crap Cleaner».</p>
+          </div>
+          <div class="glass" data-in style="--d:4">
+            <h3>Платформы</h3>
+            <p>Версии для Windows и macOS, а также приложения для Android и iOS.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="line"></div>
+          <div class="ev" style="left:0">
+            <div data-in style="--d:3">
+              <div class="dot"></div>
+              <div class="y">2004</div>
+              <p>Выход программы; разработчик — Piriform</p>
+            </div>
+          </div>
+          <div class="ev" style="left:50%;margin-left:-230px">
+            <div data-in style="--d:4">
+              <div class="dot"></div>
+              <div class="y">2017</div>
+              <p>Piriform покупает Avast</p>
+            </div>
+          </div>
+          <div class="ev" style="right:0;text-align:right">
+            <div data-in style="--d:5">
+              <div class="dot" style="margin-left:auto"></div>
+              <div class="y">2022</div>
+              <p>Avast объединяется с NortonLifeLock; компания становится Gen Digital</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4. КАК ЭТО РАБОТАЕТ
+           ============================================================ -->
+      <section class="slide s4" data-title="Как работает CCleaner">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22e5ff"/>
+              <stop offset="60%" stop-color="#2ef2c8"/>
+              <stop offset="100%" stop-color="#b6ff3b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="head">
+          <div class="eyebrow" data-in style="--d:0">Принцип работы</div>
+          <h2 class="h2" data-in style="--d:1">От сканирования до очистки</h2>
+        </div>
+
+        <div class="gauge" data-in style="--d:2" aria-hidden="true">
+          <svg viewBox="0 0 620 620">
+            <circle class="track" cx="310" cy="310" r="260"/>
+            <circle class="prog" cx="310" cy="310" r="260" pathLength="1000"/>
+          </svg>
+          <div class="gauge-label">
+            <div class="word">Сканирование</div>
+            <div class="sub">поиск ненужных данных</div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step" data-in style="--d:3">
+            <div class="n">1</div>
+            <div><h3>Сканирование</h3><p>Программа проверяет папки, браузеры и системные области.</p></div>
+          </div>
+          <div class="step" data-in style="--d:4">
+            <div class="n">2</div>
+            <div><h3>Выделение ненужного</h3><p>Находит кэш, временные и служебные файлы.</p></div>
+          </div>
+          <div class="step" data-in style="--d:5">
+            <div class="n">3</div>
+            <div><h3>Проверка пользователем</h3><p>Вы видите список и решаете, что удалить.</p></div>
+          </div>
+          <div class="step" data-in style="--d:6">
+            <div class="n">4</div>
+            <div><h3>Очистка</h3><p>Выбранные данные удаляются, остальное не трогается.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           5. ОСНОВНАЯ ОЧИСТКА: HEALTH CHECK И CUSTOM CLEAN
+           ============================================================ -->
+      <section class="slide s5" data-title="Основные функции очистки">
+        <div class="head">
+          <div class="eyebrow" data-in style="--d:0">Очистка</div>
+          <h2 class="h2" data-in style="--d:1">Два режима: быстро и вручную</h2>
+        </div>
+
+        <div class="cols">
+          <div class="glass glass--glow panel" data-in style="--d:2">
+            <div class="head-row">
+              <div class="ring-mini" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <circle class="bg" cx="60" cy="60" r="52"/>
+                  <circle class="fg" cx="60" cy="60" r="52"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Health Check</h3>
+                <span class="tag tag--free">доступен в Free</span>
+              </div>
+            </div>
+            <ul>
+              <li class="is-checked">Privacy: очистка данных браузеров</li>
+              <li class="is-checked">Space: корзина и временные файлы системы и приложений</li>
+              <li>В Professional добавляются вкладки Speed и Security</li>
+            </ul>
+            <div class="note-row">Удобный способ сделать то же, что и в Custom Clean, без ручного выбора пунктов.</div>
+          </div>
+
+          <div class="glass panel" data-in style="--d:3">
+            <div class="head-row">
+              <div class="ring-mini" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <circle class="bg" cx="60" cy="60" r="52"/>
+                  <circle class="fg" cx="60" cy="60" r="52" style="stroke-dashoffset:120"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Custom Clean</h3>
+                <span class="tag tag--free">полный ручной режим</span>
+              </div>
+            </div>
+            <ul>
+              <li class="is-checked">Браузеры: кэш, история, cookie, сохранённые данные сессий</li>
+              <li class="is-checked">Проводник Windows и временные файлы системы</li>
+              <li>Журналы событий Windows и свои файлы или папки</li>
+            </ul>
+            <div class="note-row">Для опытных пользователей: здесь видно каждый пункт и можно снять галочку с того, что нужно сохранить.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           6. ИНСТРУМЕНТЫ ОПТИМИЗАЦИИ
+           ============================================================ -->
+      <section class="slide s6" data-title="Инструменты оптимизации">
+        <div class="head">
+          <div class="eyebrow" data-in style="--d:0">Оптимизация</div>
+          <h2 class="h2" data-in style="--d:1">Инструменты сверх очистки</h2>
+        </div>
+
+        <div class="grid">
+          <div class="glass" data-in style="--d:2">
+            <h3>Автозагрузка</h3>
+            <p>Отключение программ, которые запускаются вместе с Windows.</p>
+            <span class="tag tag--pro">Professional</span>
+          </div>
+          <div class="glass" data-in style="--d:3">
+            <h3>Обновление программ</h3>
+            <p>Software Updater показывает программы, для которых есть новые версии.</p>
+            <span class="tag tag--pro">Professional</span>
+          </div>
+          <div class="glass" data-in style="--d:4">
+            <h3>Драйверы</h3>
+            <p>Driver Updater проверяет драйверы и предлагает обновления.</p>
+            <span class="tag tag--pro">Professional</span>
+          </div>
+          <div class="glass" data-in style="--d:5">
+            <h3>Удаление программ</h3>
+            <p>Ненужные приложения и инструменты можно удалить прямо из программы.</p>
+            <span class="tag tag--free">Free</span>
+          </div>
+          <div class="glass" data-in style="--d:6">
+            <h3>Очистка по расписанию</h3>
+            <p>Автоматическая очистка, которая не требует запуска вручную.</p>
+            <span class="tag tag--pro">Professional</span>
+          </div>
+          <div class="glass" data-in style="--d:7">
+            <h3>Реестр</h3>
+            <p>Инструмент поиска записей реестра. Подробно разберём на следующем слайде.</p>
+            <span class="tag tag--free">Free</span>
+          </div>
+        </div>
+
+        <div class="storage" data-in style="--d:8">
+          <div class="bar-wrap before">
+            <div class="label">Диск до очистки (иллюстрация)</div>
+            <div class="bar"><i class="used"></i><i class="junk"></i></div>
+          </div>
+          <div class="bar-wrap after">
+            <div class="label">Диск после очистки (иллюстрация)</div>
+            <div class="bar"><i class="used"></i></div>
+          </div>
+          <p class="caption" style="grid-column:1/-1">Очистка освобождает место, но не увеличивает скорость сверх возможностей железа. Результат зависит от устройства и его состояния.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           7. РЕЕСТР И БЕЗОПАСНОСТЬ
+           ============================================================ -->
+      <section class="slide s7" data-title="Реестр и безопасность">
+        <div class="head">
+          <div class="eyebrow" data-in style="--d:0">Реестр Windows</div>
+          <h2 class="h2" data-in style="--d:1">Очистка реестра:<br>польза и риск</h2>
+          <p class="lead" data-in style="--d:2">Реестр — база настроек Windows и программ. Чистильщик ищет записи, которые указывают на несуществующие файлы.</p>
+        </div>
+
+        <div class="tree" data-in style="--d:3" aria-hidden="true">
+          <div class="glass glass--lime">
+            <div class="key">HKEY_LOCAL_MACHINE\SOFTWARE\...</div>
+            <div class="key hl">  ├─ Программа А (установлена)</div>
+            <div class="key dead">  ├─ Программа Б (удалена, ссылка осталась)</div>
+            <div class="key hl">  └─ Параметры Windows</div>
+            <p class="cap">Удаление «мёртвой» ссылки обычно безопасно, но пользы для скорости почти нет.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="glass" data-in style="--d:4">
+            <h3><span class="dot-info"></span>Что делает</h3>
+            <p>Удаляет устаревшие записи реестра, например ссылки на программы, которых уже нет.</p>
+          </div>
+          <div class="glass" data-in style="--d:5">
+            <h3><span class="dot-warn"></span>Почему осторожно</h3>
+            <p>Ошибка в записи может затронуть работу программы. Microsoft не рекомендует чистильщики реестра.</p>
+          </div>
+          <div class="glass" data-in style="--d:6">
+            <h3><span class="dot-ok"></span>Практический вывод</h3>
+            <p>Вред маловероятен, но ощутимой пользы обычно нет. Для большинства пользователей чистка реестра не нужна.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           8. РЕДАКЦИИ И ЦЕНЫ
+           ============================================================ -->
+      <section class="slide s8" data-title="Редакции и цены">
+        <div class="head">
+          <div class="eyebrow" data-in style="--d:0">Тарифы</div>
+          <h2 class="h2" data-in style="--d:1">Free и платные редакции</h2>
+        </div>
+
+        <div class="table">
+          <div class="glass plan" data-in style="--d:2">
+            <h3>Free</h3>
+            <div class="devices">1 устройство</div>
+            <ul>
+              <li>Health Check: Privacy и Space</li>
+              <li>Custom Clean (ручная очистка)</li>
+              <li>Удаление программ и реестр</li>
+              <li class="no">Автозагрузка, драйверы, обновления</li>
+            </ul>
+            <div class="price"><div class="p">$0</div><div class="s">бесплатно</div></div>
+          </div>
+
+          <div class="glass plan hero" data-in style="--d:3">
+            <h3>Professional</h3>
+            <div class="devices">1 устройство</div>
+            <ul>
+              <li>Всё из Free</li>
+              <li>Вкладки Speed и Security</li>
+              <li>Автозагрузка, Software Updater, Driver Updater</li>
+              <li>Очистка по расписанию, приоритетная поддержка</li>
+            </ul>
+            <div class="price"><div class="p">$29.95 <span style="font-size:24px;color:var(--mute)">первый год</span></div><div class="s">продление — от $44.95 в год</div></div>
+          </div>
+
+          <div class="glass plan" data-in style="--d:4">
+            <h3>Professional Plus</h3>
+            <div class="devices">до 3 устройств</div>
+            <ul>
+              <li>Всё из Professional</li>
+              <li>Recuva Pro: восстановление файлов</li>
+              <li>Speccy Pro: информация о системе</li>
+            </ul>
+            <div class="price"><div class="p">$44.95 <span style="font-size:24px;color:var(--mute)">первый год</span></div><div class="s">продление — от $64.95 в год</div></div>
+          </div>
+
+          <div class="glass plan" data-in style="--d:5">
+            <h3>Premium</h3>
+            <div class="devices">до 5 устройств</div>
+            <ul>
+              <li>Всё из Professional Plus</li>
+              <li>Премиум-поддержка</li>
+              <li>Защита приватности Kamo</li>
+            </ul>
+            <div class="price"><div class="p">$64.95 <span style="font-size:24px;color:var(--mute)">первый год</span></div><div class="s">продление — от $89.95 в год</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           9. ПЛЮСЫ И ОГРАНИЧЕНИЯ
+           ============================================================ -->
+      <section class="slide s9" data-title="Плюсы и ограничения">
+        <div class="head">
+          <div class="eyebrow" data-in style="--d:0">Взвешенная оценка</div>
+          <h2 class="h2" data-in style="--d:1">Преимущества и ограничения</h2>
+        </div>
+
+        <div class="cols">
+          <div class="glass glass--lime col col--pro" data-in style="--d:2">
+            <h3><span class="dot-ok"></span>Преимущества</h3>
+            <ul>
+              <li>Простой Health Check для начинающих</li>
+              <li>Бесплатная версия покрывает базовую очистку</li>
+              <li>Ручной режим Custom Clean даёт полный контроль</li>
+              <li>Работает на Windows и macOS</li>
+            </ul>
+          </div>
+
+          <div class="glass col col--con" data-in style="--d:3">
+            <h3><span class="dot-warn"></span>Ограничения и риски</h3>
+            <ul>
+              <li>Навязчивые предложения перейти на платную версию
+                <small>Free регулярно напоминает об обновлении</small></li>
+              <li>Реестр почти не даёт пользы
+                <small>Чистка реестра не делает компьютер быстрее</small></li>
+              <li>История безопасности: в 2017 году в версию 5.33 попал троян
+                <small>Компания по заявлению Avast устранила проблему обновлением</small></li>
+              <li>Установщик может предлагать сторонние программы
+                <small>Снимайте галочки на каждом шаге установки</small></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           10. ВЫВОД И ПРАВИЛА
+           ============================================================ -->
+      <section class="slide s10" data-title="Вывод">
+        <div class="left">
+          <div class="eyebrow" data-in style="--d:0">Итог</div>
+          <h2 class="h2" data-in style="--d:1">Полезный инструмент,<br>но не волшебная кнопка</h2>
+          <p class="verdict" data-in style="--d:2">CCleaner честно освобождает место от временных данных, но не делает слабый компьютер мощным.</p>
+          <p class="assess" data-in style="--d:3">Моя оценка: для регулярной очистки кэша и временных файлов — да. Для «ускорения» и чистки реестра — нет.</p>
+        </div>
+
+        <div class="rules">
+          <div class="glass rule" data-in style="--d:4">
+            <div class="n">1</div>
+            <div><h3>Скачивайте с официального сайта</h3><p>И внимательно читайте шаги установки.</p></div>
+          </div>
+          <div class="glass rule" data-in style="--d:5">
+            <div class="n">2</div>
+            <div><h3>Используйте Custom Clean</h3><p>Смотрите, что удаляется, и снимайте галочки с важного.</p></div>
+          </div>
+          <div class="glass rule" data-in style="--d:6">
+            <div class="n">3</div>
+            <div><h3>Не чистите реестр без нужды</h3><p>Выгоды мало, а риск ошибки есть.</p></div>
+          </div>
+          <div class="glass rule" data-in style="--d:7">
+            <div class="n">4</div>
+            <div><h3>Ждите реалистичного эффекта</h3><p>Результат зависит от устройства и того, сколько на нём мусора.</p></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="hud" id="hud">
+    <div class="group">
+      <button id="prev" type="button" aria-label="Предыдущий слайд">← Назад</button>
+      <button id="next" type="button" aria-label="Следующий слайд">Вперёд →</button>
+    </div>
+    <div class="counter" id="counter" aria-live="polite">01 / 10</div>
+    <div class="group">
+      <button id="fs" type="button" aria-label="Полноэкранный режим">Во весь экран (F)</button>
+    </div>
+  </div>
+  <div class="hint" id="hint">← → или Пробел для перелистывания · F — полный экран</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
